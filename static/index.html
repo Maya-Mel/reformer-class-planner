@@ -123,23 +123,24 @@
             <legend>רמה</legend>
             <div class="options">
                 <label><input type="radio" name="level" value="beginner" required> מתחילות</label>
-                <label><input type="radio" name="level" value="intermediate"> בינוניות</label>
+                <label><input type="radio" name="level" value="intermediate"> ביניים</label>
                 <label><input type="radio" name="level" value="advanced"> מתקדמות</label>
             </div>
         </fieldset>
 
         <fieldset>
-            <legend>התוויות נגד <span class="hint">(אפשר לבחור כמה)</span></legend>
+            <legend>מגבלות של המתאמנת <span class="hint">(אפשר לבחור כמה)</span></legend>
             <div class="options">
-                <label><input type="checkbox" name="conditions" value="pregnancy"> הריון</label>
-                <label><input type="checkbox" name="conditions" value="lower_back_pain"> כאבי גב תחתון</label>
-                <label><input type="checkbox" name="conditions" value="knee_injury"> פציעה בברך</label>
-                <label><input type="checkbox" name="conditions" value="hip_injury"> פציעה במפרק הירך</label>
-                <label><input type="checkbox" name="conditions" value="shoulder_injury"> פציעה בכתף</label>
-                <label><input type="checkbox" name="conditions" value="neck_injury"> פציעה בצוואר</label>
-                <label><input type="checkbox" name="conditions" value="wrist_injury"> פציעה בשורש כף היד</label>
-                <label><input type="checkbox" name="conditions" value="elbow_injury"> פציעה במרפק</label>
-                <label><input type="checkbox" name="conditions" value="achilles_injury"> פציעה בגיד אכילס</label>
+                <!-- The most common limitations in the studio come first. -->
+                <label><input type="checkbox" name="conditions" value="knee_injury"> ברכיים</label>
+                <label><input type="checkbox" name="conditions" value="lower_back_pain"> גב תחתון</label>
+                <label><input type="checkbox" name="conditions" value="neck_injury"> צוואר</label>
+                <label><input type="checkbox" name="conditions" value="shoulder_injury"> כתפיים</label>
+                <label><input type="checkbox" name="conditions" value="pregnancy"> היריון</label>
+                <label><input type="checkbox" name="conditions" value="hip_injury"> מפרק הירך</label>
+                <label><input type="checkbox" name="conditions" value="wrist_injury"> שורש כף היד</label>
+                <label><input type="checkbox" name="conditions" value="elbow_injury"> מרפקים</label>
+                <label><input type="checkbox" name="conditions" value="achilles_injury"> גיד אכילס</label>
                 <label><input type="checkbox" name="conditions" value="osteoporosis"> אוסטאופורוזיס</label>
                 <label><input type="checkbox" name="conditions" value="high_blood_pressure"> לחץ דם גבוה</label>
             </div>
