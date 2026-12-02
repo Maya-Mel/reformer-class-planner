@@ -52,6 +52,12 @@ The model never decides on its own what is safe:
 - **`check_class_safety`** verifies the final class against the client's conditions, and the agent is instructed to always run it before answering and to replace unsafe exercises.
 - The model is instructed to use only exercises and spring settings that come from the tools.
 
+## The web app
+
+A FastAPI server (`api.py`) serves a page in Hebrew (`static/index.html`). The instructor chooses the class level, the client's limitations and the body areas to focus on, and gets a class plan. The server rejects an unknown level or condition with a 400 error before any request is sent to the model.
+
+The page also has a **"show an example lesson"** button. It shows a real lesson the agent built earlier, right away and without calling the model, so visitors can see a result even when the free Gemini tier is busy.
+
 ## Tools
 
 | Tool | What it does |
@@ -83,9 +89,12 @@ When you open the project in Claude Code, it reads this file, asks you to approv
 
 The free Gemini tier is sometimes overloaded (503 / 504 errors), so the AI client:
 
-- uses a request timeout instead of waiting forever,
-- falls back automatically to the next model in a list when a model is busy,
-- catches only server errors, so real errors (like an invalid API key) are not hidden.
+- uses a request timeout (60 seconds) instead of waiting forever,
+- falls back automatically to the next model in a list when a model is busy (503 / 504) or out of quota (429),
+- raises other errors right away, so real errors (like an invalid API key) are not hidden,
+- prints how long each model attempt took.
+
+Those timings showed where the waiting time goes: most of it is spent waiting for busy free-tier servers, not running the agent's code. On busy days, every model in the list can be busy, and building a new class fails. The example lesson button keeps the page useful in that case. The next step would be a paid API key and a limit on requests per visitor (see the Roadmap).
 
 ## Project structure
 
@@ -94,6 +103,10 @@ data/exercises.json   67 reformer exercises: series, springs, level, body focus,
 tools.py              The agent's tools
 agent.py              The agent loop with function calling and system instructions
 ai_client.py          Gemini client with timeout and model fallback
+api.py                FastAPI server: the page and the POST /class route
+static/index.html     The page: form, example lesson and lesson display
+tests/                pytest tests for the tools, the data, the API, the AI client and the MCP server
+.github/workflows/    GitHub Actions: runs the tests on every push
 planner.py            A simple pipeline version (code filters exercises, AI writes the class), kept for comparison
 check_models.py       Checks which Gemini models are currently available
 mcp_server.py         MCP server that exposes the tools to Claude Code
@@ -126,6 +139,12 @@ Run the agent:
 python agent.py
 ```
 
+Run the web app and open `http://127.0.0.1:8000`:
+
+```bash
+uvicorn api:app --reload
+```
+
 Run the tests. They check the tools, the API and the exercise data. They don't send any requests to Gemini, but a `GEMINI_API_KEY` must still be set (any value works), because loading the API creates the Gemini client:
 
 ```bash
@@ -154,9 +173,24 @@ docker run --rm -p 8000:8000 --env-file .env reformer-class-planner
 
 The API key is never part of the image. `.dockerignore` keeps `.env` (and `.venv`, `.git`) out of the build, and `--env-file .env` passes the key to the container only while it runs. Write the key in `.env` without quotes (`GEMINI_API_KEY=your_key_here`), because `--env-file` keeps quotes as part of the value.
 
+## Deployment on AWS
+
+The web app runs on an AWS EC2 server (Amazon Linux) in the same Docker container. The server's Security Group allows only port 22 (SSH) and port 80 (the web app). The container maps port 80 to the app's port 8000 and restarts on its own if it stops or the server reboots. The `.env` file with the key exists only on the server, not in the repository or the image.
+
+To update the server after a change is merged into `main`:
+
+```bash
+cd reformer-class-planner
+git pull
+sudo docker build -t reformer-class-planner .
+sudo docker stop reformer
+sudo docker rm reformer
+sudo docker run -d --restart unless-stopped --env-file .env -p 80:8000 --name reformer reformer-class-planner
+```
+
 ## Tech stack
 
-Python, Google Gemini API (`google-genai`), function calling, python-dotenv, pytest, Git and GitHub.
+Python, Google Gemini API (`google-genai`), function calling, FastAPI, pytest, GitHub Actions, MCP, Docker, AWS EC2, python-dotenv, Git and GitHub.
 
 ## Roadmap
 
@@ -168,4 +202,7 @@ Python, Google Gemini API (`google-genai`), function calling, python-dotenv, pyt
 - [x] Web API with FastAPI
 - [x] A web form for instructors: choose the class level, focus areas (glutes, core, arms, legs, back and more) and contraindications, and get a class plan
 - [x] Docker
-- [ ] Deployment to the cloud
+- [x] Deployment to AWS EC2
+- [x] Example lesson that shows right away
+- [ ] Limit requests per visitor, so one visitor can't use up the model quota
+- [ ] A paid model API, for fast and reliable answers
