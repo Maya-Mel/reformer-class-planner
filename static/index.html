@@ -178,6 +178,24 @@
             transition: background 0.15s;
         }
         button:hover { background: var(--accent-strong); }
+
+        /* The example button is quieter than the main button. */
+        button.secondary {
+            margin-top: 10px;
+            background: transparent;
+            color: var(--accent-strong);
+            border: 1.5px solid var(--accent);
+        }
+        button.secondary:hover { background: var(--chip-checked); }
+
+        .example-note {
+            margin: 0 0 20px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--chip-checked);
+            color: var(--accent-strong);
+            font-size: 0.95rem;
+        }
         button:disabled { opacity: 0.6; cursor: wait; }
 
         .status { margin: 14px 0 0; color: var(--muted); text-align: center; }
@@ -325,6 +343,7 @@
         </fieldset>
 
         <button type="submit" id="submit-button">בני לי שיעור</button>
+        <button type="button" id="example-button" class="secondary">הציגי שיעור לדוגמה</button>
         <p id="status" class="status" role="status" aria-live="polite"></p>
     </form>
 
@@ -337,6 +356,130 @@
     <a href="https://github.com/Maya-Mel/reformer-class-planner">הקוד ב-GitHub</a>
 </footer>
 
+
+<!-- A real lesson the agent built earlier (beginner, knee injury and lower back pain).
+     The example button shows it right away, without calling Gemini. -->
+<script type="text/plain" id="example-lesson">
+הנה מערך שיעור רפורמר באורך 50 דקות המותאם לרמת מתחילים, בטוח לחלוטין עבור מתאמן עם פציעה בברך וכאבים בגב התחתון.
+
+### דגשים כלליים לשיעור:
+- **אורך השיעור:** 50 דקות.
+- **מבנה:** השיעור מתחיל בסדרת Footwork ומסתיים במתיחה.
+- **חלוקת עבודה:** השיעור כולל 4 תרגילי ליבה, 3 תרגילי ישבן, 4 תרגילי זרועות ו-4 תרגילים בסדרת הרגליים ברצועות (Leg Series).
+- **רצף:** התרגילים מסודרים לפי סדרות והתקדמות הגיונית על המכשיר.
+
+---
+
+### תוכנית השיעור:
+
+#### **סדרת Footwork (חימום)**
+
+1. **Parallel Heels**
+   - **קפיצים:** כל הקפיצים (all springs)
+   - **חזרות:** 10
+   - **הנחיה:** מניחים את העקבים על בר כפות הרגליים כשהרגליים מקבילות, דוחפים את העגלה החוצה ומחזירים בשליטה.
+
+2. **Parallel Toes**
+   - **קפיצים:** כל הקפיצים (all springs)
+   - **חזרות:** 10
+   - **הנחיה:** מניחים את כריות כפות הרגליים על הבר כשהרגליים מקבילות, דוחפים החוצה ומחזירים.
+
+3. **V-Position Toes**
+   - **קפיצים:** כל הקפיצים (all springs)
+   - **חזרות:** 10
+   - **הנחיה:** מניחים את כריות כפות הרגליים על הבר, עקבים צמודים ואצבעות פשוקות, דוחפים החוצה ומחזירים.
+
+4. **Open V-Position Toes**
+   - **קפיצים:** כל הקפיצים (all springs)
+   - **חזרות:** 10
+   - **הנחיה:** מניחים את כפות הרגליים רחב על הבר בסיבוב חיצוני, דוחפים החוצה ומחזירים.
+
+5. **Single Leg Heel**
+   - **קפיצים:** 2 אדומים, 1 כחול (2 red, 1 blue)
+   - **חזרות:** 10 לכל רגל
+   - **הנחיה:** מניחים עקב אחד על הבר והרגל השנייה בטבלה (tabletop), דוחפים ומחזירים תוך שמירה על אגן מפולס.
+
+6. **The Lying Calves**
+   - **קפיצים:** כל הקפיצים (all springs)
+   - **חזרות:** 10 לכל רגל (בסירוגין)
+   - **הנחיה:** בשכיבה על הגב עם אצבעות כפות הרגליים על הבר ורגליים ישרות, מכופפים ברך אחת בכל פעם ומותחים את השריר התאומים של הרגל הישרה.
+
+---
+
+#### **סדרת גב אמצעי (Midback Series) - זרועות וליבה**
+
+7. **Shoulder Extension**
+   - **קפיצים:** 1 אדום (1 red)
+   - **חזרות:** 10
+   - **הנחיה:** אוחזים ברצועות כשהזרועות מורמות לתקרה, דוחפים את הזרועות למטה לכיוון הירכיים ומחזירים.
+
+8. **Shoulder Adduction**
+   - **קפיצים:** 1 אדום (1 red)
+   - **חזרות:** 10
+   - **הנחיה:** אוחזים ברצועות כשהזרועות פתוחות לצדדים, מביאים אותן למטה לכיוון הירכיים ומחזירים.
+
+9. **Triceps**
+   - **קפיצים:** 1 אדום (1 red)
+   - **חזרות:** 10
+   - **הנחיה:** מניחים את המרפקים כפופים לצדי הגוף, מיישרים את האמות למטה לכיוון הירכיים ומכופפים בחזרה.
+
+---
+
+#### **סדרת רגליים ברצועות (Leg Series) - ליבה, רגליים וישבן**
+
+10. **Bend and Stretch**
+    - **קפיצים:** 1 אדום, 1 צהוב (1 red, 1 yellow)
+    - **חזרות:** 10
+    - **הנחיה:** כפות הרגליים ברצועות והרגליים בטבלה (tabletop), מיישרים את שתי הרגליים החוצה ל-45 מעלות ומכופפים בחזרה לטבלה.
+
+11. **Hip Circle**
+    - **קפיצים:** 1 אדום, 1 צהוב (1 red, 1 yellow)
+    - **חזרות:** 10 (5 לכל כיוון)
+    - **הנחיה:** כפות הרגליים ברצועות והרגליים ישרות, מבצעים מעגלים עם הרגליים תוך שמירה על אגן יציב.
+
+12. **Frog**
+    - **קפיצים:** 1 אדום, 1 צהוב (1 red, 1 yellow)
+    - **חזרות:** 10
+    - **הנחיה:** כפות הרגליים ברצועות, עקבים צמודים וברכיים פשוקות, מיישרים את הרגליים החוצה ומכופפים בחזרה פנימה.
+
+13. **Opening**
+    - **קפיצים:** 1 אדום, 1 צהוב (1 red, 1 yellow)
+    - **חזרות:** 10
+    - **הנחיה:** כפות הרגליים ברצועות והרגליים ישרות, פותחים את הרגליים לצדדים וסוגרים בחזרה.
+
+---
+
+#### **סדרת זרועות בישיבה (Arm Series)**
+
+14. **Rowing Front**
+    - **קפיצים:** 1 כחול (1 blue)
+    - **חזרות:** 10
+    - **הנחיה:** יושבים בשיקול רגליים על העגלה פונים לבר כפות הרגליים, אוחזים ברצועות הקצרות בזרועות ישרות לצדי הגוף, מרימים את הזרועות קדימה עד גובה הכתפיים ומורידים בחזרה.
+
+15. **Rhomboids**
+    - **קפיצים:** 1 כחול (1 blue)
+    - **חזרות:** 10
+    - **הנחיה:** יושבים על העגלה פונים למשענת הראש עם רגליים ישרות נשענות עליה והרצועות הארוכות מסביב למרפקים כפופים ב-90 מעלות בגובה הכתפיים, פותחים את הזרועות לצדדים תוך שמירה על הזווית והגובה וסוגרים בחזרה מול הפנים.
+
+16. **Hug a Tree**
+    - **קפיצים:** 1 כחול (1 blue)
+    - **חזרות:** 10
+    - **הנחיה:** מביאים את הזרועות שהיו פתוחות לצדדים יחד לפנים כאילו מחבקים עץ גדול.
+
+17. **Internal Rotation**
+    - **קפיצים:** 1 כחול (1 blue)
+    - **חזרות:** 10 לכל צד
+    - **הנחיה:** יושבים בפרופיל לרצועות, אוחזים ברצועה הקצרה ביד הקרובה למשענת הכתף כשהמרפק כפוף וצמוד למותן, מסובבים את אמה פנימה אל הגוף ופותחים בחזרה מבלי להזיז את המרפק.
+
+---
+
+#### **סדרת מתיחות בסיום (Stretching Series)**
+
+18. **Mermaid**
+    - **קפיצים:** 1 כחול (1 blue)
+    - **חזרות:** 5 לכל צד
+    - **הנחיה:** יושבים על הצד כשיד אחת מונחת על הבר, דוחפים את העגלה החוצה לכפירה צדית ומחזירים בחזרה.
+</script>
 
 <script>
     const form = document.getElementById("class-form");
@@ -478,6 +621,17 @@
             }
         }
     }
+
+    // Show the saved example lesson right away, with a note that says what it is.
+    document.getElementById("example-button").addEventListener("click", () => {
+        errorBox.textContent = "";
+        showLesson(document.getElementById("example-lesson").textContent);
+        const note = document.createElement("p");
+        note.className = "example-note";
+        note.textContent = "שיעור לדוגמה שה-Agent בנה: רמת מתחילות, עם פציעה בברך וכאבי גב תחתון.";
+        lessonBox.prepend(note);
+        lessonBox.scrollIntoView({ behavior: "smooth" });
+    });
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
