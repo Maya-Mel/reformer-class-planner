@@ -12,6 +12,13 @@ I'm a Pilates reformer instructor and a Computer Science graduate. I built this 
 
 The agent plans the class, and code that I wrote checks that the result is safe.
 
+<p align="center">
+  <img src="docs/form.png" alt="The form: class level, the client's limitations and body areas" width="420">
+  <img src="docs/lesson.png" alt="A class the agent built for a beginner with a knee injury and lower back pain" width="420">
+</p>
+
+*Left: the instructor chooses the level, the client's limitations and the body areas. Right: a class the agent built for a beginner client with a knee injury and lower back pain. Every exercise passed `check_class_safety`.*
+
 ## How it works
 
 The instructor describes the client in plain language, for example:
@@ -105,6 +112,7 @@ agent.py              The agent loop with function calling and system instructio
 ai_client.py          Gemini client with timeout and model fallback
 api.py                FastAPI server: the page and the POST /class route
 static/index.html     The page: form, example lesson and lesson display
+docs/                 Screenshots for this README
 tests/                pytest tests for the tools, the data, the API, the AI client and the MCP server
 .github/workflows/    GitHub Actions: runs the tests on every push
 planner.py            A simple pipeline version (code filters exercises, AI writes the class), kept for comparison
